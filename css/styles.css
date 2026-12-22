@@ -602,14 +602,6 @@ body {
   transform: translateY(-1px);
 }
 
-.filter-btn-reset {
-  background: #333;
-}
-
-.filter-btn-reset:hover {
-  background: #444;
-}
-
 .periodic-scroll {
   width: 100%;
   overflow-x: auto;

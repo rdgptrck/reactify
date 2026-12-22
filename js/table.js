@@ -22,25 +22,22 @@ document.addEventListener('DOMContentLoaded', () => {
     elements
   );
 
-  // Build filter buttons
+  // Build toggleable filter buttons (clicking an active filter unselects it)
   function buildFilters() {
     CATEGORIES.forEach(cat => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = `filter-btn cat-${cat.id}`;
       btn.dataset.category = cat.id;
+      btn.setAttribute('aria-pressed', 'false');
       btn.textContent = cat.label;
-      btn.addEventListener('click', () => setFilter(cat.id));
+      btn.addEventListener('click', () => toggleFilter(cat.id));
       filterBar.appendChild(btn);
     });
+  }
 
-    const resetBtn = document.createElement('button');
-    resetBtn.type = 'button';
-    resetBtn.className = 'filter-btn filter-btn-reset active';
-    resetBtn.dataset.category = 'all';
-    resetBtn.textContent = 'Show All';
-    resetBtn.addEventListener('click', () => setFilter('all'));
-    filterBar.appendChild(resetBtn);
+  function toggleFilter(categoryId) {
+    setFilter(activeCategory === categoryId ? 'all' : categoryId);
   }
 
   // Build 18-column Periodic Table Grid
@@ -54,8 +51,8 @@ document.addEventListener('DOMContentLoaded', () => {
     lanthMarker.style.gridRow = '6';
     lanthMarker.style.gridColumn = '3';
     lanthMarker.innerHTML = '<span>57–71</span><span style="font-size:0.56rem;opacity:0.75">La–Lu</span>';
-    lanthMarker.title = 'Highlight Lanthanides';
-    lanthMarker.addEventListener('click', () => setFilter('lanthanide'));
+    lanthMarker.title = 'Toggle Lanthanides highlight';
+    lanthMarker.addEventListener('click', () => toggleFilter('lanthanide'));
     tableGrid.appendChild(lanthMarker);
 
     const actMarker = document.createElement('button');
@@ -64,8 +61,8 @@ document.addEventListener('DOMContentLoaded', () => {
     actMarker.style.gridRow = '7';
     actMarker.style.gridColumn = '3';
     actMarker.innerHTML = '<span>89–103</span><span style="font-size:0.56rem;opacity:0.75">Ac–Lr</span>';
-    actMarker.title = 'Highlight Actinides';
-    actMarker.addEventListener('click', () => setFilter('actinide'));
+    actMarker.title = 'Toggle Actinides highlight';
+    actMarker.addEventListener('click', () => toggleFilter('actinide'));
     tableGrid.appendChild(actMarker);
 
     // Row labels for f-block
@@ -115,7 +112,9 @@ document.addEventListener('DOMContentLoaded', () => {
     activeCategory = categoryId;
 
     filterBar.querySelectorAll('.filter-btn').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.category === categoryId);
+      const isActive = btn.dataset.category === categoryId;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-pressed', String(isActive));
     });
 
     tableGrid.querySelectorAll('.element-tile').forEach(tile => {
