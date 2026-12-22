@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Element Details — Reactify Periodic Table</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <a href="index.html" class="brand-link" aria-label="Reactify Home">
+        <div class="gradient-word">
+          <span>i</span><span>n</span><span>t</span><span>e</span><span>r</span><span>a</span><span>c</span><span>t</span><span>i</span><span>v</span><span>e</span>
+        </div>
+        <span class="tagline">Explore the elements</span>
+      </a>
+    </div>
+
+    <div class="header-center">
+      <div class="search-container">
+        <input type="text" placeholder="Jump to any element..." class="search-input" aria-label="Search elements" autocomplete="off">
+        <button type="button" class="search-button" aria-label="Search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="element-count">118 Elements</div>
+      <a href="sandbox.html" class="action-button">Sandbox Mode</a>
+    </div>
+  </header>
+
+  <main class="detail-container">
+    <div class="breadcrumb-row">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="sep">/</span>
+        <a href="table.html">Periodic Table</a>
+        <span class="sep">/</span>
+        <span class="current" id="breadcrumbCurrent">Element</span>
+      </nav>
+
+      <div class="elem-nav-arrows">
+        <a id="prevElementBtn" class="elem-nav-btn" href="#">← Prev</a>
+        <a id="nextElementBtn" class="elem-nav-btn" href="#">Next →</a>
+      </div>
+    </div>
+
+    <article class="element-card">
+      <div class="element-content">
+        <div class="element-header">
+          <div id="elementBadge" class="element-badge">
+            <span id="elementNumber" class="element-badge-num"></span>
+            <span id="elementSymbol" class="element-badge-sym"></span>
+          </div>
+          <div>
+            <h1 id="elementName" class="element-title"></h1>
+            <div class="element-meta-pills">
+              <span id="elementCategory" class="meta-pill"></span>
+              <span id="elementPosition" class="meta-pill"></span>
+            </div>
+          </div>
+        </div>
+
+        <div id="propertiesGrid" class="properties-grid"></div>
+
+        <h2 class="section-title">Discovery</h2>
+        <p id="discoveryText" class="discovery-text"></p>
+
+        <div class="info-sections">
+          <section>
+            <h2 class="section-title">Common Uses</h2>
+            <ul id="usesList" class="feature-list"></ul>
+          </section>
+
+          <section>
+            <h2 class="section-title">Interesting Facts</h2>
+            <ul id="factsList" class="feature-list"></ul>
+          </section>
+        </div>
+
+        <a href="table.html" class="back-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+          Back to Periodic Table
+        </a>
+      </div>
+
+      <aside class="model-panel" aria-label="2D Bohr Atomic Model">
+        <div class="model-header">
+          <div class="model-title">2D Bohr Model</div>
+          <div class="model-controls">
+            <button type="button" id="btnToggleRotate" class="model-btn" title="Pause rotation" aria-label="Pause or resume rotation" aria-pressed="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 11-3-6.7L21 8"/><path d="M21 3v5h-5"/>
+              </svg>
+            </button>
+            <button type="button" id="btnZoomIn" class="model-btn" title="Zoom in" aria-label="Zoom in">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/>
+              </svg>
+            </button>
+            <button type="button" id="btnZoomOut" class="model-btn" title="Zoom out" aria-label="Zoom out">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M8 11h6"/>
+              </svg>
+            </button>
+            <button type="button" id="btnResetModel" class="model-btn" title="Reset view" aria-label="Reset view">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 14h6v6M20 10h-6V4M14 10l7-7M10 14l-7 7"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="bohrStage" class="bohr-stage"></div>
+
+        <div class="bohr-footer">
+          <span>Shells: <span id="shellsReadout" class="bohr-shells-readout"></span></span>
+          <span id="electronTotal"></span>
+        </div>
+      </aside>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>2026 Reactify — Interactive Periodic Table | Educational Chemistry Tool</p>
+  </footer>
+
+  <script src="data/elements.js"></script>
+  <script src="js/shared.js"></script>
+  <script src="js/bohr.js"></script>
+  <script src="js/element.js"></script>
+</body>
+</html>

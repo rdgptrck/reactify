@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Periodic Table of Elements — Reactify</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <a href="index.html" class="brand-link" aria-label="Reactify Home">
+        <div class="gradient-word">
+          <span>i</span><span>n</span><span>t</span><span>e</span><span>r</span><span>a</span><span>c</span><span>t</span><span>i</span><span>v</span><span>e</span>
+        </div>
+        <span class="tagline">Explore the elements</span>
+      </a>
+    </div>
+
+    <div class="header-center">
+      <div class="search-container">
+        <input type="text" placeholder="Search by name, symbol, number, or category..." class="search-input" aria-label="Search elements" autocomplete="off">
+        <button type="button" class="search-button" aria-label="Search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="element-count">118 Elements</div>
+      <a href="sandbox.html" class="action-button">Sandbox Mode</a>
+    </div>
+  </header>
+
+  <main class="table-page-container">
+    <h1 class="page-title">Periodic Table of Elements</h1>
+
+    <div class="filter-bar" id="filterBar" role="toolbar" aria-label="Filter elements by category"></div>
+
+    <div class="periodic-scroll">
+      <div class="periodic-table" id="periodicTable" aria-label="Periodic Table"></div>
+    </div>
+
+    <div class="legend" id="legend" aria-label="Element categories legend"></div>
+  </main>
+
+  <div id="categoryModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="categoryTitle">
+    <div class="modal-card">
+      <button type="button" id="closeModal" class="modal-close" aria-label="Close modal">&times;</button>
+      <h2 id="categoryTitle" class="modal-title"></h2>
+      <p id="categoryDescription" class="modal-description"></p>
+      <div id="categoryProperties" class="modal-props"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>2026 Reactify — Interactive Periodic Table | Educational Chemistry Tool</p>
+  </footer>
+
+  <script src="data/elements.js"></script>
+  <script src="js/shared.js"></script>
+  <script src="js/table.js"></script>
+</body>
+</html>

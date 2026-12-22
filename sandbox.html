@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chemical Reaction Sandbox — Reactify</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <a href="index.html" class="brand-link" aria-label="Reactify Home">
+        <div class="gradient-word">
+          <span>i</span><span>n</span><span>t</span><span>e</span><span>r</span><span>a</span><span>c</span><span>t</span><span>i</span><span>v</span><span>e</span>
+        </div>
+        <span class="tagline">Explore the elements</span>
+      </a>
+    </div>
+
+    <div class="header-center">
+      <div class="search-container">
+        <input type="text" placeholder="Jump to any element..." class="search-input" aria-label="Search elements" autocomplete="off">
+        <button type="button" class="search-button" aria-label="Search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="element-count">118 Elements</div>
+      <a href="table.html" class="action-button">Periodic Table</a>
+    </div>
+  </header>
+
+  <main class="sandbox-container">
+    <h1 class="page-title">Chemical Reaction Sandbox</h1>
+
+    <p class="sandbox-intro">
+      Combine two common elements to explore binary compounds, alloys, and balanced chemical equations.
+      Discover how metals, nonmetals, halogens, and noble gases behave when mixed.
+    </p>
+
+    <section class="reaction-builder" aria-label="Reaction builder">
+      <div class="reaction-container">
+        <div class="element-selector">
+          <div class="element-dropdown">
+            <label class="dropdown-label" for="element1">First Element</label>
+            <select id="element1" class="element-select"></select>
+          </div>
+          <div id="display1" class="element-display default-1">
+            <div class="el-num">?</div>
+            <div class="el-sym">?</div>
+            <div class="el-name">Select Element</div>
+          </div>
+        </div>
+
+        <div class="op-sign" aria-hidden="true">+</div>
+
+        <div class="element-selector">
+          <div class="element-dropdown">
+            <label class="dropdown-label" for="element2">Second Element</label>
+            <select id="element2" class="element-select"></select>
+          </div>
+          <div id="display2" class="element-display default-2">
+            <div class="el-num">?</div>
+            <div class="el-sym">?</div>
+            <div class="el-name">Select Element</div>
+          </div>
+        </div>
+
+        <div class="op-sign" aria-hidden="true">=</div>
+
+        <div id="resultBox" class="result-box" aria-live="polite">
+          <div id="resultFormula" class="result-formula">?</div>
+          <div id="resultName" class="result-name">Choose elements</div>
+          <div id="resultEquation" class="result-equation"></div>
+          <div id="resultType" class="result-type">Ready to mix</div>
+        </div>
+      </div>
+
+      <div class="reaction-controls">
+        <button type="button" id="mixBtn" class="control-button mix-button">Mix Elements</button>
+        <button type="button" id="resetBtn" class="control-button reset-button">Reset</button>
+      </div>
+      <div id="sandboxStatus" class="sandbox-status" role="status"></div>
+    </section>
+
+    <section class="reaction-history" aria-label="Reaction History">
+      <div class="history-header">
+        <h2 class="history-title">Reaction History</h2>
+        <button type="button" id="clearHistoryBtn" class="clear-history-btn">Clear</button>
+      </div>
+      <div id="historyList" class="history-list">
+        <div class="history-empty">No reactions yet — select two elements and click Mix Elements.</div>
+      </div>
+    </section>
+
+    <section class="info-cards">
+      <div class="info-card">
+        <h2 class="info-card-title">How It Works</h2>
+        <p class="info-card-text">
+          Select two elements from the dropdowns and click <strong>Mix Elements</strong> to see
+          the compound or alloy they form, along with a balanced synthesis equation and bond classification.
+        </p>
+        <p class="info-card-text">
+          Noble gases (He, Ne, Ar) have full valence shells and remain unreactive under normal conditions.
+        </p>
+      </div>
+
+      <div class="info-card">
+        <h2 class="info-card-title">Bond Types</h2>
+        <ul class="info-card-list">
+          <li><span class="bond-type">Ionic:</span> Electron transfer between metals and nonmetals/halogens</li>
+          <li><span class="bond-type">Covalent:</span> Electron sharing between nonmetals</li>
+          <li><span class="bond-type">Metallic Alloy:</span> Blending of metals (or metal + carbon) into solid solutions</li>
+          <li><span class="bond-type">Inert / Noble Gas:</span> Full outer shell resists bonding under STP</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>2026 Reactify — Interactive Periodic Table &amp; Chemistry Sandbox</p>
+  </footer>
+
+  <script src="data/elements.js"></script>
+  <script src="js/shared.js"></script>
+  <script src="js/sandbox.js"></script>
+</body>
+</html>
